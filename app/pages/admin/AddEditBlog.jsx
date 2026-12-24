@@ -85,6 +85,7 @@ export default function AddEditBlog({
     metaKeywords: "",
     metaDescription: "",
     categoryId: "",
+    publishDate: "",
   });
   const [imagePreview, setImagePreview] = useState(null);
   const [slugError, setSlugError] = useState("");
@@ -148,6 +149,9 @@ export default function AddEditBlog({
         metaKeywords: postToEdit.metaKeywords || "",
         metaDescription: postToEdit.metaDescription || "",
         categoryId: postToEdit.categoryId?.toString() || "",
+        publishDate: postToEdit.publishDate
+          ? new Date(postToEdit.publishDate).toISOString().slice(0, 10)
+          : "",
       });
 
       // Use getImageUrl for existing cover images from database
@@ -287,6 +291,7 @@ export default function AddEditBlog({
       metaKeywords: "",
       metaDescription: "",
       categoryId: "",
+      publishDate: "",
     });
     setImagePreview(null);
     setSlugError("");
@@ -334,6 +339,9 @@ export default function AddEditBlog({
       formDataToSend.append("metaDescription", formData.metaDescription.trim());
     }
 
+    if (formData.publishDate) {
+      formDataToSend.append("publishDate", formData.publishDate);
+    }
     // Handle cover image
     if (formData.coverImage instanceof File) {
       formDataToSend.append("coverImage", formData.coverImage);
@@ -708,29 +716,27 @@ export default function AddEditBlog({
               </div>
             </div>
 
-            {/* Status */}
             <div>
               <label
-                htmlFor="status"
+                htmlFor="publishDate"
                 className="block text-sm font-medium text-gray-700 mb-1"
               >
-                Status
+                Publish Date (optional)
               </label>
-              <select
-                id="status"
-                value={formData.status}
+              <input
+                id="publishDate"
+                type="date"
+                value={formData.publishDate}
                 onChange={(e) =>
-                  setFormData((p) => ({ ...p, status: e.target.value }))
+                  setFormData((p) => ({ ...p, publishDate: e.target.value }))
                 }
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
                 disabled={isPending}
-              >
-                <option value="draft">Draft</option>
-                <option value="published">Published</option>
-                <option value="archived">Archived</option>
-              </select>
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                Leave empty to use the created date.
+              </p>
             </div>
-
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 pt-4">
               <button

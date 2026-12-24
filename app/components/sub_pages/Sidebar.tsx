@@ -68,7 +68,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       icon: Mail,
       module: "project-enquiry",
     },
-    // { name: "Events", href: "/cms/events", icon: Mail, module: "gallery" },
+
     {
       name: "Article",
       href: "#", // Added required href property
@@ -83,6 +83,12 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           module: "Category",
         },
       ],
+    },
+    {
+      name: "Publications Enquiry",
+      href: "/cms/publications",
+      icon: Mail,
+      module: "publications",
     },
     {
       name: "Settings",

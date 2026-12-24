@@ -83,7 +83,7 @@ export default function BlogDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 p-3 md:p-4">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 via-white to-gray-50 p-3 md:p-4">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">

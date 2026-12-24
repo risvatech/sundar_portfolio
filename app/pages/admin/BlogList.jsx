@@ -189,7 +189,7 @@ export default function BlogList({ onEditPost, refreshTrigger }) {
                           </span>
                                                     <button
                                                         onClick={() => {
-                                                            window.open(`/blog/${post.slug}`, "_blank");
+                                                            window.open(`/insights/${post.slug}`, "_blank");
                                                         }}
                                                         className="p-1 hover:bg-gray-100 rounded"
                                                         title="Preview"

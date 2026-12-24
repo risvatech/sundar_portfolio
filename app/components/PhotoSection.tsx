@@ -2,6 +2,7 @@
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import portfolio12 from "../../public/sundar-award.jpg";
 import portfolio1 from "../../public/iim-alumnus.jpg";
 import portfolio11 from "../../public/assets/sundar-moorthy-1.jpeg";
 import portfolio2 from "../../public/assets/sundar-moorthy-2.jpg";
@@ -15,6 +16,7 @@ import portfolio9 from "../../public/assets/sundara-moorthy-event-1a.jpeg";
 import portfolio10 from "../../public/assets/sundara-moorthy-event-1b.jpeg";
 
 const rowImages = [
+  portfolio12,
     portfolio1,
     portfolio3,
     heroFashion,
@@ -127,7 +129,7 @@ const PhotoSection = () => {
                             {Array.from({ length: totalSlides }).map((_, slideIndex) => (
                                 <div
                                     key={slideIndex}
-                                    className="flex-shrink-0 w-full"
+                                    className="shrink-0 w-full"
                                 >
                                     <div
                                         className={`grid gap-4 ${
@@ -146,7 +148,7 @@ const PhotoSection = () => {
                                             .map((image, index) => (
                                                 <div
                                                     key={index}
-                                                    className="relative overflow-hidden group cursor-pointer rounded-lg aspect-[4/3]"
+                                                    className="relative overflow-hidden group cursor-pointer rounded-lg aspect-4/3"
                                                 >
                                                     <Image
                                                         src={image}
@@ -156,7 +158,7 @@ const PhotoSection = () => {
                                                         placeholder="blur"
                                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                                     />
-                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                                    <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                                 </div>
                                             ))}
                                     </div>

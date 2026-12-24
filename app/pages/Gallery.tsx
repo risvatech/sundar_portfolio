@@ -177,7 +177,7 @@ export default function GalleryPage() {
     return (
         <div className="min-h-screen">
             {/* Gallery Section */}
-            <section className="py-16 lg:py-24 bg-gradient-to-b from-white to-gray-50">
+            <section className="py-16 lg:py-24 bg-linear-to-b from-white to-gray-50">
                 <div className="container mx-auto px-4 sm:px-6">
                     {/* Header */}
                     <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-10 lg:mb-16">
@@ -246,7 +246,7 @@ export default function GalleryPage() {
                                     onClick={() => openSlider(item)}
                                 >
                                     {/* Image Container */}
-                                    <div className="aspect-[4/3] relative overflow-hidden bg-gray-100">
+                                    <div className="aspect-4/3 relative overflow-hidden bg-gray-100">
                                         {/* Main Image */}
                                         <img
                                             src={item.thumbnailUrl || item.imageUrls[0]}
@@ -277,7 +277,7 @@ export default function GalleryPage() {
                                         )}
 
                                         {/* Gradient Overlay */}
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                     </div>
 
                                     {/* Content Overlay */}
@@ -355,7 +355,7 @@ export default function GalleryPage() {
                 <div className="fixed inset-0 z-50 overflow-hidden">
                     {/* Background Overlay */}
                     <div
-                        className="absolute inset-0 bg-black/95 backdrop-blur-sm"
+                        className="absolute inset-0 bg-black/95 backdrop-blur-xs"
                         onClick={closeSlider}
                     />
 
@@ -396,7 +396,7 @@ export default function GalleryPage() {
                         </div>
 
                         {/* Thumbnail Strip */}
-                        <div className="h-32 md:h-40 bg-black/50 backdrop-blur-sm border-t border-white/10">
+                        <div className="h-32 md:h-40 bg-black/50 backdrop-blur-xs border-t border-white/10">
                             <div className="container mx-auto px-4 h-full">
                                 <div className="h-full flex items-center overflow-x-auto py-4">
                                     <div className="flex gap-2 md:gap-3">
@@ -404,7 +404,7 @@ export default function GalleryPage() {
                                             <button
                                                 key={index}
                                                 onClick={() => setCurrentImageIndex(index)}
-                                                className={`flex-shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+                                                className={`shrink-0 w-20 h-20 md:w-24 md:h-24 rounded-lg overflow-hidden border-2 transition-all duration-200 ${
                                                     index === currentImageIndex
                                                         ? 'border-blue-500 scale-105'
                                                         : 'border-transparent hover:border-white/30 hover:scale-105'
@@ -478,7 +478,7 @@ export default function GalleryPage() {
                     </div>
 
                     {/* Keyboard Shortcuts Hint */}
-                    <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-black/50 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm opacity-0 animate-fade-in">
+                    <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-black/50 text-white text-sm px-4 py-2 rounded-full backdrop-blur-xs opacity-0 animate-fade-in">
                         <div className="flex items-center gap-4">
                             <span>← → Navigate</span>
                             <span className="text-gray-400">•</span>

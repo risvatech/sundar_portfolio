@@ -65,7 +65,7 @@ const PhotoGallery = () => {
     const next2Index = (activeIndex + 2) % photos.length;
 
     return (
-        <div className="py-8 sm:py-12 bg-gradient-to-b from-background to-gray-50">
+        <div className="py-8 sm:py-12 bg-linear-to-b from-background to-gray-50">
             <div className="container-wide">
                 <div className="max-w-7xl mx-auto">
                     {/* Gallery Container */}
@@ -73,14 +73,14 @@ const PhotoGallery = () => {
                         {/* Navigation Arrows */}
                         <button
                             onClick={prevSlide}
-                            className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors"
+                            className="absolute left-4 top-1/2 -translate-y-1/2 z-30 p-3 bg-white/80 backdrop-blur-xs rounded-full shadow-lg hover:bg-white transition-colors"
                         >
                             <ChevronLeft className="w-6 h-6 text-gray-700" />
                         </button>
 
                         <button
                             onClick={nextSlide}
-                            className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-3 bg-white/80 backdrop-blur-sm rounded-full shadow-lg hover:bg-white transition-colors"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 z-30 p-3 bg-white/80 backdrop-blur-xs rounded-full shadow-lg hover:bg-white transition-colors"
                         >
                             <ChevronRight className="w-6 h-6 text-gray-700" />
                         </button>
@@ -133,7 +133,7 @@ const PhotoGallery = () => {
                                     className="relative z-30"
                                 >
                                     <div className="relative w-full max-w-4xl mx-auto">
-                                        <div className="relative aspect-[16/9] w-full max-w-4xl mx-auto rounded-xl overflow-hidden shadow-2xl border-4 border-white">
+                                        <div className="relative aspect-video w-full max-w-4xl mx-auto rounded-xl overflow-hidden shadow-2xl border-4 border-white">
                                             <Image
                                                 src={photos[activeIndex].imageUrl}
                                                 alt={photos[activeIndex].title}
@@ -143,7 +143,7 @@ const PhotoGallery = () => {
                                                 priority
                                             />
                                             {/* Title Overlay */}
-                                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                                            <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/80 to-transparent p-6">
                                                 <h3 className="text-white text-xl sm:text-2xl font-bold text-center">
                                                     {photos[activeIndex].title}
                                                 </h3>

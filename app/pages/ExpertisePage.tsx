@@ -197,9 +197,9 @@ export default function ExpertisePage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
                     <div className="absolute top-4 left-4">
-                      <div className={`p-3 rounded-xl bg-gradient-to-br ${industry.color} text-white shadow-lg`}>
+                      <div className={`p-3 rounded-xl bg-linear-to-br ${industry.color} text-white shadow-lg`}>
                         <Icon className="w-6 h-6" />
                       </div>
                     </div>
@@ -225,7 +225,7 @@ export default function ExpertisePage() {
                         <ul className="space-y-2">
                           {industry.problems.map((problem, idx) => (
                             <li key={idx} className="flex items-start gap-2 text-sm">
-                              <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
                               <span className="text-muted-foreground">{problem}</span>
                             </li>
                           ))}
@@ -256,7 +256,7 @@ export default function ExpertisePage() {
                         <ul className="space-y-2">
                           {industry.outcomes.map((outcome, idx) => (
                             <li key={idx} className="flex items-start gap-2 text-sm">
-                              <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                              <div className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                               <span className="text-muted-foreground">{outcome}</span>
                             </li>
                           ))}

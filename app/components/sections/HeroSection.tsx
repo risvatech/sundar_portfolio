@@ -11,7 +11,7 @@ export function HeroSection() {
         <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute inset-0 bg-gradient-to-br from-background via-background/95 to-primary-light/30" />
+                <div className="absolute inset-0 bg-linear-to-br from-background via-background/95 to-primary-light/30" />
             </div>
 
             {/* Decorative Elements */}
@@ -75,10 +75,10 @@ export function HeroSection() {
                     >
                         <div className="relative">
                             {/* Decorative ring */}
-                            <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 blur-xl" />
+                            <div className="absolute -inset-4 rounded-3xl bg-linear-to-br from-primary/20 to-accent/20 blur-xl" />
 
                             {/* Image container */}
-                            <div className="relative w-80 sm:w-[420px] lg:w-[520px] aspect-[16/9] rounded-3xl overflow-hidden shadow-medium">
+                            <div className="relative w-80 sm:w-[420px] lg:w-[520px] aspect-video rounded-3xl overflow-hidden shadow-medium">
                                 <Image
                                     src={img}
                                     alt="Sundar - Business Consultant"

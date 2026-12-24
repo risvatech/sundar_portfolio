@@ -69,7 +69,7 @@ const Blog = () => {
                             style={{ transform: `translateX(-${currentSlide * 100}%)` }}
                         >
                             {featuredPosts.map((post) => (
-                                <div key={post.id} className="w-full flex-shrink-0">
+                                <div key={post.id} className="w-full shrink-0">
                                     <div className="grid md:grid-cols-2 gap-0">
                                         <div className="relative h-64 md:h-96">
                                             <Image

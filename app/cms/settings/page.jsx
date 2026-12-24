@@ -98,7 +98,7 @@ export default function ZohoMailSettings() {
                   Mail Configuration
                 </CardTitle>
                 <CardDescription>
-                  Configure the email recipient and settings for Zoho Mail
+                  Configure the email recipient and settings for Mail
                   integration
                 </CardDescription>
               </CardHeader>

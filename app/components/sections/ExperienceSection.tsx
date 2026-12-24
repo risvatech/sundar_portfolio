@@ -9,36 +9,42 @@ import {
 
 const ExperienceSection = () => {
     const experienceHighlights = [
-        {
-            icon: Target,
-            title: "250+ Strategy & Research Engagements",
-            description: "Market research, growth strategy, feasibility, competitive intelligence, and strategic sourcing engagements."
-        },
-        {
-            icon: UserCheck,
-            title: "Leadership & CXO Engagement",
-            description: "Worked closely with startup founders, MSME promoters, and senior leaders"
-        },
-        {
-            icon: TrendingUp,
-            title: "Growth & Investment Decisions",
-            description: "Supported market entry, expansion, investment, and procurement decisions"
-        },
-        {
-            icon: Building2,
-            title: "Built & Scaled Advisory Practices",
-            description: "Established and scaled consulting practices, sector-focused capabilities, and multidisciplinary advisory teams."
-        },
-        {
-            icon: ShieldPlus,
-            title: "Multi-Sector Experience",
-            description: "Healthcare & MedTech, automotive & mobility, industrial manufacturing, energy, sustainability, agriculture, infrastructure, and consumer sectors."
-        },
-        {
-            icon: GitBranch,
-            title: "Strategy to Execution",
-            description: "Translated market insights and strategic recommendations into practical, execution-ready roadmaps."
-        }
+      {
+        icon: Target,
+        title: "250+ Strategy & Advisory Engagements",
+        description:
+          "Extensive experience across market intelligence, business strategy, market entry, commercial due diligence and strategic sourcing.",
+      },
+      {
+        icon: UserCheck,
+        title: "Leadership & CXO Engagement",
+        description:
+          "Worked closely with business leaders, CXOs, investors, entrepreneurs and MSME promoters on strategic and commercial priorities.",
+      },
+      {
+        icon: TrendingUp,
+        title: "Global & Cross-Border Experience",
+        description:
+          "Experience across 25+ countries, supporting international market expansion, localisation and cross-border business opportunities.",
+      },
+      {
+        icon: Building2,
+        title: "Advisory Practice Leadership",
+        description:
+          "Built and scaled consulting practices, developed sector-specific capabilities and led multidisciplinary advisory teams.",
+      },
+      {
+        icon: ShieldPlus,
+        title: "Multi-Sector Expertise",
+        description:
+          "Experience across industrial manufacturing, automotive, healthcare, pharmaceuticals, technology, energy, infrastructure and consumer sectors.",
+      },
+      {
+        icon: GitBranch,
+        title: "Strategy to Execution",
+        description:
+          "Translated market intelligence and strategic recommendations into practical growth roadmaps, business plans and implementation strategies.",
+      },
     ];
 
     return (

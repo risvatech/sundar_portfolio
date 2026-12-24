@@ -1,5 +1,5 @@
-// app/revalidate/route.js
-import { revalidateTag } from 'next/cache';
+// app/api/revalidate/route.js
+import { revalidatePath } from 'next/cache';
 import { NextResponse } from 'next/server';
 
 export async function POST(request) {
@@ -7,6 +7,8 @@ export async function POST(request) {
     const expectedSecret = process.env.REVALIDATION_SECRET;
 
     console.log('🔐 Revalidation request received');
+    console.log('Secret provided:', secret ? 'Yes' : 'No');
+    console.log('Secret matches:', secret === expectedSecret);
 
     // Check for secret
     if (!secret || secret !== expectedSecret) {
@@ -18,25 +20,48 @@ export async function POST(request) {
     }
 
     try {
-        const { searchParams } = new URL(request.url);
-        const tag = searchParams.get('tag') || 'sitemap';
+        const body = await request.json();
+        const { tag, path, action } = body;
 
-        console.log(`🔄 Revalidating tag: ${tag}`);
+        console.log('📦 Request body:', { tag, path, action });
 
-        // Revalidate based on tag
-        revalidateTag(tag);
+        // Revalidate the sitemap
+        if (tag === 'sitemap') {
+            console.log('🔄 Revalidating sitemap...');
+
+            // Revalidate the sitemap route
+            revalidatePath('/sitemap.xml');
+
+            // Also revalidate the blog pages that might have changed
+            revalidatePath('/blog');
+            revalidatePath('/blog/[slug]', 'page');
+
+            // If you have a dynamic sitemap route
+            revalidatePath('/sitemap');
+
+            console.log('✅ Sitemap revalidation triggered');
+        }
+
+        // Revalidate blog pages
+        if (path) {
+            revalidatePath(path);
+        }
 
         console.log('✅ Revalidation successful');
 
         return NextResponse.json({
             revalidated: true,
             now: Date.now(),
-            tag: tag
+            tag: tag || 'sitemap',
+            path: path || '/sitemap.xml'
         });
     } catch (err) {
         console.error('❌ Revalidation error:', err);
         return NextResponse.json(
-            { message: 'Error revalidating' },
+            {
+                message: 'Error revalidating',
+                error: err.message
+            },
             { status: 500 }
         );
     }

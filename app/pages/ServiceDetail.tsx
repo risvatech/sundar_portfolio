@@ -3,7 +3,7 @@
 import { Layout } from "../components/layout/Layout";
 import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
-import { ArrowLeft, ArrowRight, CheckCircle2, Calendar } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Calendar } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -80,7 +80,7 @@ const ServiceDetail = ({ params }: ServiceDetailProps) => {
                                 {service.features.map((feature, index) => (
                                     <span
                                         key={index}
-                                        className="px-4 py-2 rounded-xl bg-card text-sm font-medium text-foreground border shadow-sm"
+                                        className="px-4 py-2 rounded-xl bg-card text-sm font-medium text-foreground border shadow-xs"
                                     >
                     {feature}
                   </span>
@@ -124,7 +124,7 @@ const ServiceDetail = ({ params }: ServiceDetailProps) => {
                             <div className="space-y-4">
                                 {service.benefits.map((benefit, index) => (
                                     <div key={index} className="flex items-start gap-4">
-                                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                                             <CheckCircle2 className="w-5 h-5 text-primary" />
                                         </div>
                                         <p className="text-muted-foreground leading-relaxed pt-1">

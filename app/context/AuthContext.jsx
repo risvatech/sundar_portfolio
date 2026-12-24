@@ -157,6 +157,19 @@ export function AuthProvider({ children }) {
     },
   });
 
+  const adminChangePwdMutation = useApiMutation({
+    url: (userId) => `/auth/admin/change-password/${userId}`,
+    method: "put", // must match route method above
+    successMsg: "Password changed successfully!",
+    onSuccessExtra: () => {
+      // refresh users list so UI updates (last updated timestamp etc.)
+      fetchUsers();
+    },
+    onErrorExtra: (error) => {
+      toast.error(error.response?.data?.message || "Failed to change password");
+    },
+  });
+
   const changePwdMutation = useApiMutation({
     url: "/change-password",
     method: "post",
@@ -315,6 +328,7 @@ export function AuthProvider({ children }) {
         showPermissionsModal,
         setShowPermissionsModal,
         changePwdMutation,
+        adminChangePwdMutation,
         changePwdForm,
         allowedModules,
         setAllowedModules,

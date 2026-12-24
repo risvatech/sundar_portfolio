@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
                                 key={i}
                                 className="rounded-xl p-8 hover:shadow-lg transition-all duration-300 text-center bg-secondary/70 hover:bg-primary"
                             >
-                                <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-lg bg-white/10 backdrop-blur-sm text-accent text-2xl mb-6">
+                                <div className="w-16 h-16 mx-auto flex items-center justify-center rounded-lg bg-white/10 backdrop-blur-xs text-accent text-2xl mb-6">
                                     <Icon className="w-8 h-8" />
                                 </div>
                                 <h3 className="text-xl font-semibold mb-3 text-white">{item.title}</h3>

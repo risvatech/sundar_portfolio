@@ -389,7 +389,7 @@ export default function UserManagement() {
                     filteredUsers.map((user) => (
                         <Card
                             key={user.id}
-                            className="shadow-sm hover:shadow-md transition rounded-2xl mb-6"
+                            className="shadow-xs hover:shadow-md transition rounded-2xl mb-6"
                         >
                             <CardContent className="p-6">
                                 <div className="flex justify-between items-start">

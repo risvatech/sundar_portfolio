@@ -361,7 +361,7 @@ export default function   SocialPage() {
 
                                         {/* Image Container */}
                                         <div className={`relative overflow-hidden ${
-                                            isLarge ? 'aspect-[4/3]' : 'aspect-square'
+                                            isLarge ? 'aspect-4/3' : 'aspect-square'
                                         } bg-primary`}>
                                             {/* Main Image */}
                                             <img
@@ -373,7 +373,7 @@ export default function   SocialPage() {
 
                                             {/* Multiple Images Badge */}
                                             {item.imageUrls.length > 1 && (
-                                                <div className="absolute top-4 right-4 z-20 px-2 py-1 bg-white/90 backdrop-blur-sm text-purple-700 rounded-full text-xs flex items-center gap-1 shadow-lg">
+                                                <div className="absolute top-4 right-4 z-20 px-2 py-1 bg-white/90 backdrop-blur-xs text-purple-700 rounded-full text-xs flex items-center gap-1 shadow-lg">
                                                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
                                                     </svg>
@@ -448,7 +448,7 @@ export default function   SocialPage() {
                     {/* Close Button */}
                     <button
                         onClick={closeSlider}
-                        className="absolute top-6 right-6 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group backdrop-blur-sm"
+                        className="absolute top-6 right-6 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group backdrop-blur-xs"
                     >
                         <X className="w-6 h-6 text-white group-hover:rotate-90 transition-transform" />
                     </button>
@@ -456,14 +456,14 @@ export default function   SocialPage() {
                     {/* Navigation Buttons */}
                     <button
                         onClick={prevImage}
-                        className="absolute left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group backdrop-blur-sm"
+                        className="absolute left-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group backdrop-blur-xs"
                     >
                         <ChevronLeft className="w-6 h-6 text-white group-hover:-translate-x-1 transition-transform" />
                     </button>
 
                     <button
                         onClick={nextImage}
-                        className="absolute right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group backdrop-blur-sm"
+                        className="absolute right-6 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300 group backdrop-blur-xs"
                     >
                         <ChevronRight className="w-6 h-6 text-white group-hover:translate-x-1 transition-transform" />
                     </button>
@@ -482,7 +482,7 @@ export default function   SocialPage() {
                         </div>
 
                         {/* Thumbnail Strip */}
-                        <div className="h-40  backdrop-blur-sm border-t border-white/10">
+                        <div className="h-40  backdrop-blur-xs border-t border-white/10">
                             <div className="container mx-auto px-4 h-full">
                                 <div className="h-full flex items-center overflow-x-auto py-4">
                                     <div className="flex gap-3">
@@ -490,7 +490,7 @@ export default function   SocialPage() {
                                             <button
                                                 key={index}
                                                 onClick={() => setCurrentImageIndex(index)}
-                                                className={`flex-shrink-0 w-24 h-24 rounded-xl overflow-hidden border-3 transition-all duration-300 ${
+                                                className={`shrink-0 w-24 h-24 rounded-xl overflow-hidden border-3 transition-all duration-300 ${
                                                     index === currentImageIndex
                                                         ? 'border-purple-500 shadow-lg shadow-purple-500/50 scale-110'
                                                         : 'border-transparent hover:border-white/30 hover:scale-105'
@@ -522,7 +522,7 @@ export default function   SocialPage() {
                                             <h2 className="text-2xl md:text-3xl font-bold text-white">
                                                 {selectedItem.title}
                                             </h2>
-                                            <span className="px-4 py-2 bg-white/20 text-white backdrop-blur-sm rounded-full text-sm font-medium flex items-center gap-2">
+                                            <span className="px-4 py-2 bg-white/20 text-white backdrop-blur-xs rounded-full text-sm font-medium flex items-center gap-2">
                                                 <Instagram className="w-4 h-4" />
                                                 Social  Post
                                             </span>
@@ -566,7 +566,7 @@ export default function   SocialPage() {
                                                 onClick={(e) => handleLike(selectedItem.id, e)}
                                                 className="flex flex-col items-center gap-1 hover:scale-110 transition-transform"
                                             >
-                                                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                                                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xs flex items-center justify-center">
                                                     <Heart className={`w-6 h-6 ${
                                                         socialStats[selectedItem.id].isLiked
                                                             ? 'fill-red-500 text-red-500'
@@ -582,7 +582,7 @@ export default function   SocialPage() {
                                                 onClick={(e) => handleComment(selectedItem.id, e)}
                                                 className="flex flex-col items-center gap-1 hover:scale-110 transition-transform"
                                             >
-                                                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                                                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xs flex items-center justify-center">
                                                     <MessageCircle className="w-6 h-6 text-white" />
                                                 </div>
                                                 <span className="text-white text-sm font-medium">
@@ -594,7 +594,7 @@ export default function   SocialPage() {
                                                 onClick={(e) => handleShare(selectedItem.id, e)}
                                                 className="flex flex-col items-center gap-1 hover:scale-110 transition-transform"
                                             >
-                                                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                                                <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-xs flex items-center justify-center">
                                                     <Share2 className="w-6 h-6 text-white" />
                                                 </div>
                                                 <span className="text-white text-sm font-medium">
@@ -619,7 +619,7 @@ export default function   SocialPage() {
                     </div>
 
                     {/* Keyboard Shortcuts Hint */}
-                    <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-white/10 text-white text-sm px-4 py-2 rounded-full backdrop-blur-sm opacity-0 animate-fade-in">
+                    <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-white/10 text-white text-sm px-4 py-2 rounded-full backdrop-blur-xs opacity-0 animate-fade-in">
                         <div className="flex items-center gap-4">
                             <span>← → Navigate</span>
                             <span className="text-white/50">•</span>

@@ -10,9 +10,9 @@ const cardVariants = cva(
       variant: {
         default: "rounded-2xl border shadow-soft hover:shadow-medium",
         elevated: "rounded-2xl shadow-medium hover:shadow-lg border-0",
-        glass: "rounded-2xl bg-card/80 backdrop-blur-sm border shadow-soft",
+        glass: "rounded-2xl bg-card/80 backdrop-blur-xs border shadow-soft",
         outline: "rounded-2xl border-2 border-border hover:border-primary/30",
-        warm: "rounded-2xl bg-gradient-to-br from-card to-primary-light/20 border shadow-soft hover:shadow-medium",
+        warm: "rounded-2xl bg-linear-to-br from-card to-primary-light/20 border shadow-soft hover:shadow-medium",
       },
     },
     defaultVariants: {

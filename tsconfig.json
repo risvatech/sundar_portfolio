@@ -15,7 +15,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve", // Changed from "react-jsx" to "preserve" for Next.js
+    "jsx": "react-jsx", // Changed from "react-jsx" to "preserve" for Next.js
     "incremental": true,
     "plugins": [
       {

@@ -1,4 +1,4 @@
-// app/page.tsx
+// app/page.jsx
 "use client";
 
 import Index from "./pages/Index";

@@ -144,7 +144,6 @@ export default function ConsultationAdmin() {
                         phone: item.phone || 'N/A',
                         company: item.company || 'N/A',
                         status: item.status || 'pending',
-                        isFollowedUp: item.isFollowedUp || false,
                         notes: item.notes || item.adminNotes || '',
                         createdAt: item.createdAt || item.created_at || item.created || new Date().toISOString(),
                         updatedAt: item.updatedAt || item.updated_at || item.updated || new Date().toISOString(),
@@ -301,31 +300,6 @@ export default function ConsultationAdmin() {
         }
     };
 
-    const toggleFollowUp = async (id, currentStatus) => {
-        try {
-            await updateEnquiryMutation.mutateAsync({
-                id: id,
-                isFollowedUp: !currentStatus
-            });
-
-            const updatedConsultations = consultations.map(c =>
-                c.id === id ? { ...c, isFollowedUp: !currentStatus } : c
-            );
-            setConsultations(updatedConsultations);
-
-            toast({
-                title: "Success",
-                description: `Follow-up status ${!currentStatus ? 'enabled' : 'disabled'}`
-            });
-        } catch (error) {
-            toast({
-                title: "Error",
-                description: "Failed to update follow-up status",
-                variant: "destructive"
-            });
-        }
-    };
-
     const handleSendZohoMessage = async (consultation) => {
         try {
             await sendZohoMessageMutation.mutateAsync({
@@ -463,14 +437,7 @@ export default function ConsultationAdmin() {
                         <Eye size={14} className="mr-1" />
                         View
                     </Button>
-                    <Button
-                        size="sm"
-                        variant="ghost"
-                        className="flex-1"
-                        onClick={() => toggleFollowUp(consultation.id, consultation.isFollowedUp)}
-                    >
-                        {consultation.isFollowedUp ? 'Followed ✓' : 'Follow Up'}
-                    </Button>
+
                     <Button
                         size="sm"
                         variant="ghost"
@@ -625,9 +592,6 @@ export default function ConsultationAdmin() {
                                                 </td>
                                                 <td className="p-4 align-top">
                                                     <StatusBadge status={consultation.status} />
-                                                    {consultation.isFollowedUp && (
-                                                        <Badge variant="outline" className="mt-1 text-xs block">Followed</Badge>
-                                                    )}
                                                 </td>
                                                 <td className="p-4 align-top">
                                                     <div className="flex gap-2">
@@ -638,13 +602,7 @@ export default function ConsultationAdmin() {
                                                         >
                                                             <Eye size={14} />
                                                         </Button>
-                                                        <Button
-                                                            size="sm"
-                                                            variant="ghost"
-                                                            onClick={() => toggleFollowUp(consultation.id, consultation.isFollowedUp)}
-                                                        >
-                                                            {consultation.isFollowedUp ? '✓' : '○'}
-                                                        </Button>
+
                                                         <Button
                                                             size="sm"
                                                             variant="ghost"
@@ -814,9 +772,6 @@ export default function ConsultationAdmin() {
                                     <label className="text-sm font-medium mb-2 block">Current Status</label>
                                     <div className="flex flex-wrap items-center gap-2 mb-4">
                                         <StatusBadge status={selectedConsultation.status} />
-                                        {selectedConsultation.isFollowedUp && (
-                                            <Badge variant="outline" className="text-xs">Followed Up</Badge>
-                                        )}
                                     </div>
                                 </div>
 
@@ -850,13 +805,7 @@ export default function ConsultationAdmin() {
                                     <Button onClick={handleUpdateStatus} className="flex-1 text-sm md:text-base">
                                         Update Status
                                     </Button>
-                                    <Button
-                                        variant={selectedConsultation.isFollowedUp ? "default" : "outline"}
-                                        onClick={() => toggleFollowUp(selectedConsultation.id, selectedConsultation.isFollowedUp)}
-                                        className="text-sm md:text-base"
-                                    >
-                                        {selectedConsultation.isFollowedUp ? 'Followed Up ✓' : 'Mark as Followed Up'}
-                                    </Button>
+
                                 </div>
 
                                 <div className="pt-2 border-t">

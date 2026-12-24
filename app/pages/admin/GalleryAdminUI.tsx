@@ -358,7 +358,7 @@ const GalleryAdminUI = () => {
                         <div className="space-y-4">
                             {galleries.map((gallery) => (
                                 <div key={gallery.id} className="border border-gray-200 rounded-lg p-4 flex items-center gap-4 hover:shadow-md transition">
-                                    <div className="w-32 h-24 flex-shrink-0">
+                                    <div className="w-32 h-24 shrink-0">
                                         <img
                                             src={gallery.images[0] || "https://placehold.co/300x200?text=No+Image"}
                                             alt={gallery.title}
@@ -422,7 +422,7 @@ const Textarea: React.FC<TextareaProps> = ({ label, ...props }) => (
 );
 
 const StatCard: React.FC<StatCardProps> = ({ icon, label, value }) => (
-    <div className="bg-white rounded-lg shadow p-4 flex flex-col items-center">
+    <div className="bg-white rounded-lg shadow-sm p-4 flex flex-col items-center">
         <div className="w-6 h-6 text-gray-500 mb-2">{icon}</div>
         <p className="text-gray-500 text-sm">{label}</p>
         <p className="text-2xl font-semibold">{value}</p>

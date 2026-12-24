@@ -90,7 +90,7 @@ const PrivacyPolicyPage = () => {
                         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                         className="max-w-4xl"
                     >
-                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs px-4 py-2 rounded-full mb-6">
                             <Shield className="w-4 h-4" />
                             <span className="text-sm font-medium">Legal & Compliance</span>
                         </div>
@@ -172,7 +172,7 @@ const PrivacyPolicyPage = () => {
 
                         <div className="card bg-accent-light border-l-4 border-accent">
                             <div className="flex items-start gap-3">
-                                <AlertTriangle className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+                                <AlertTriangle className="w-5 h-5 text-accent shrink-0 mt-1" />
                                 <div>
                                     <h4 className="font-semibold text-accent-foreground mb-2">Important Notice</h4>
                                     <p className="text-sm text-accent-foreground/80">
@@ -227,19 +227,19 @@ const PrivacyPolicyPage = () => {
                                         </h4>
                                         <ul className="space-y-2">
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Name, title, and organizational role
                                             </li>
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Company name, size, and industry sector
                                             </li>
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Business contact information
                                             </li>
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Professional credentials and background
                                             </li>
                                         </ul>
@@ -251,19 +251,19 @@ const PrivacyPolicyPage = () => {
                                         </h4>
                                         <ul className="space-y-2">
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Strategic objectives and goals
                                             </li>
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Market and competitive information
                                             </li>
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Financial and operational data (when relevant)
                                             </li>
                                             <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                                <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                                 Project scope and deliverable requirements
                                             </li>
                                         </ul>
@@ -286,19 +286,19 @@ const PrivacyPolicyPage = () => {
                                         </p>
                                         <div className="grid sm:grid-cols-2 gap-3">
                                             <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0" />
+                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
                                                 IP address and geographic location
                                             </div>
                                             <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0" />
+                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
                                                 Browser type and device information
                                             </div>
                                             <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0" />
+                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
                                                 Pages viewed and content accessed
                                             </div>
                                             <div className="flex items-start gap-2 text-sm text-muted-foreground">
-                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 flex-shrink-0" />
+                                                <div className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
                                                 Referral sources and navigation patterns
                                             </div>
                                         </div>
@@ -333,7 +333,7 @@ const PrivacyPolicyPage = () => {
 
                             <div className="space-y-4">
                                 <div className="flex items-start gap-4 p-5 bg-background rounded-lg border border-border hover:border-accent transition-colors">
-                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center shrink-0">
                                         <span className="text-accent font-bold">1</span>
                                     </div>
                                     <div>
@@ -346,7 +346,7 @@ const PrivacyPolicyPage = () => {
                                 </div>
 
                                 <div className="flex items-start gap-4 p-5 bg-background rounded-lg border border-border hover:border-accent transition-colors">
-                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center shrink-0">
                                         <span className="text-accent font-bold">2</span>
                                     </div>
                                     <div>
@@ -359,7 +359,7 @@ const PrivacyPolicyPage = () => {
                                 </div>
 
                                 <div className="flex items-start gap-4 p-5 bg-background rounded-lg border border-border hover:border-accent transition-colors">
-                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center shrink-0">
                                         <span className="text-accent font-bold">3</span>
                                     </div>
                                     <div>
@@ -372,7 +372,7 @@ const PrivacyPolicyPage = () => {
                                 </div>
 
                                 <div className="flex items-start gap-4 p-5 bg-background rounded-lg border border-border hover:border-accent transition-colors">
-                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <div className="w-10 h-10 bg-accent-light rounded-lg flex items-center justify-center shrink-0">
                                         <span className="text-accent font-bold">4</span>
                                     </div>
                                     <div>
@@ -529,19 +529,19 @@ const PrivacyPolicyPage = () => {
 
                             <div className="space-y-3">
                                 <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                     <span>Secure cloud infrastructure with SOC 2 Type II compliance</span>
                                 </div>
                                 <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                     <span>Regular security training for all team members handling client data</span>
                                 </div>
                                 <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                     <span>Incident response protocols and data breach notification procedures</span>
                                 </div>
                                 <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                                    <CheckCircle2 className="w-4 h-4 text-accent flex-shrink-0 mt-0.5" />
+                                    <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                                     <span>Secure document management with version control and audit trails</span>
                                 </div>
                             </div>
@@ -549,7 +549,7 @@ const PrivacyPolicyPage = () => {
 
                         <div className="card bg-accent-light border-l-4 border-accent">
                             <div className="flex items-start gap-3">
-                                <AlertTriangle className="w-5 h-5 text-accent flex-shrink-0 mt-1" />
+                                <AlertTriangle className="w-5 h-5 text-accent shrink-0 mt-1" />
                                 <div>
                                     <h4 className="font-semibold text-accent-foreground mb-2">Security Disclaimer</h4>
                                     <p className="text-sm text-accent-foreground/80">
@@ -622,7 +622,7 @@ const PrivacyPolicyPage = () => {
                                         key={index}
                                         className="flex items-start gap-4 p-5 bg-background rounded-lg border border-border hover:border-primary transition-colors"
                                     >
-                                        <div className="w-10 h-10 bg-primary-light rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <div className="w-10 h-10 bg-primary-light rounded-lg flex items-center justify-center shrink-0">
                                             <span className="text-primary font-bold">{index + 1}</span>
                                         </div>
                                         <div className="flex-1">

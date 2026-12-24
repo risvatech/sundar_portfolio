@@ -194,11 +194,11 @@ export const ZohoMailProvider = ({ children }) => {
     setIsTesting(true);
     try {
       const testData = {
-        subject: "Test Email - Zoho Mail Integration",
+        subject: "Test Email -  Mail Integration",
         firstName: "Test User",
         phone: "N/A",
         email: "test@example.com",
-        notes: `This is a test email to verify Zoho Mail integration.\n\nTo: ${toAddress}\nSent at: ${new Date().toLocaleString()}\n\nThis is a test message from the Zoho Mail integration settings page.`,
+        notes: `This is a test email to verify Mail integration.\n\nTo: ${toAddress}\nSent at: ${new Date().toLocaleString()}\n\nThis is a test message from the Zoho Mail integration settings page.`,
       };
 
       await sendMailMutation.mutateAsync(testData);

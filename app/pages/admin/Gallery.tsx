@@ -493,7 +493,7 @@ export default function GalleryAdminPage() {
                                 placeholder="Search..."
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
-                                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                             />
                         </div>
 
@@ -502,7 +502,7 @@ export default function GalleryAdminPage() {
                             <select
                                 value={selectedCategory}
                                 onChange={(e) => setSelectedCategory(e.target.value)}
-                                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                             >
                                 <option value="all">All Categories</option>
                                 {categories.map((category) => (
@@ -555,7 +555,7 @@ export default function GalleryAdminPage() {
                 {/* Content */}
                 {activeTab === "gallery" ? (
                     // Gallery Items
-                    <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div className="bg-white rounded-xl shadow-xs border border-gray-200">
                         {loading ? (
                             <div className="p-12 text-center">
                                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
@@ -600,7 +600,7 @@ export default function GalleryAdminPage() {
                                                             const nextIndex = (currentThumbIndex + 1) % item.imageUrls.length;
                                                             setThumbnail(item, nextIndex);
                                                         }}
-                                                        className="p-1.5 bg-white/90 backdrop-blur-sm rounded-full shadow-md hover:bg-white transition-colors"
+                                                        className="p-1.5 bg-white/90 backdrop-blur-xs rounded-full shadow-md hover:bg-white transition-colors"
                                                         title="Change thumbnail"
                                                     >
                                                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
@@ -847,7 +847,7 @@ export default function GalleryAdminPage() {
                     </div>
                 ) : (
                     // Categories Tab
-                    <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div className="bg-white rounded-xl shadow-xs border border-gray-200">
                         {categoriesLoading ? (
                             <div className="p-12 text-center">
                                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
@@ -1005,7 +1005,7 @@ export default function GalleryAdminPage() {
                                             type="text"
                                             value={galleryForm.title}
                                             onChange={(e) => setGalleryForm({ ...galleryForm, title: e.target.value })}
-                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                                             placeholder="Enter title"
                                             required
                                         />
@@ -1019,7 +1019,7 @@ export default function GalleryAdminPage() {
                                         <textarea
                                             value={galleryForm.description}
                                             onChange={(e) => setGalleryForm({ ...galleryForm, description: e.target.value })}
-                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                                             placeholder="Enter description"
                                             rows={3}
                                         />
@@ -1034,7 +1034,7 @@ export default function GalleryAdminPage() {
                                             <select
                                                 value={galleryForm.categoryId}
                                                 onChange={(e) => setGalleryForm({ ...galleryForm, categoryId: e.target.value })}
-                                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                                             >
                                                 <option value="">No Category</option>
                                                 {categories.map((cat) => (
@@ -1052,7 +1052,7 @@ export default function GalleryAdminPage() {
                                                 type="number"
                                                 value={galleryForm.sortOrder}
                                                 onChange={(e) => setGalleryForm({ ...galleryForm, sortOrder: parseInt(e.target.value) || 0 })}
-                                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                                                 min="0"
                                             />
                                         </div>
@@ -1082,7 +1082,7 @@ export default function GalleryAdminPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setGalleryForm({ ...galleryForm, thumbnailIndex: index })}
-                                                                className="absolute top-2 left-2 p-1 bg-white/90 rounded-full shadow-sm"
+                                                                className="absolute top-2 left-2 p-1 bg-white/90 rounded-full shadow-xs"
                                                                 title="Set as thumbnail"
                                                             >
                                                                 {galleryForm.thumbnailIndex === index ? (
@@ -1095,7 +1095,7 @@ export default function GalleryAdminPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => removeExistingImage(imageUrl)}
-                                                                className="absolute top-2 right-2 p-1 bg-white/90 rounded-full shadow-sm hover:bg-white"
+                                                                className="absolute top-2 right-2 p-1 bg-white/90 rounded-full shadow-xs hover:bg-white"
                                                                 title="Remove image"
                                                             >
                                                                 <X className="w-4 h-4 text-red-500" />
@@ -1127,7 +1127,7 @@ export default function GalleryAdminPage() {
                                                                     ...galleryForm,
                                                                     thumbnailIndex: galleryForm.existingImages.length + index
                                                                 })}
-                                                                className="absolute top-2 left-2 p-1 bg-white/90 rounded-full shadow-sm"
+                                                                className="absolute top-2 left-2 p-1 bg-white/90 rounded-full shadow-xs"
                                                                 title="Set as thumbnail"
                                                             >
                                                                 {galleryForm.thumbnailIndex === galleryForm.existingImages.length + index ? (
@@ -1140,7 +1140,7 @@ export default function GalleryAdminPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => removeFile(index)}
-                                                                className="absolute top-2 right-2 p-1 bg-white/90 rounded-full shadow-sm hover:bg-white"
+                                                                className="absolute top-2 right-2 p-1 bg-white/90 rounded-full shadow-xs hover:bg-white"
                                                                 title="Remove image"
                                                             >
                                                                 <X className="w-4 h-4 text-red-500" />
@@ -1235,7 +1235,7 @@ export default function GalleryAdminPage() {
                                             type="text"
                                             value={categoryForm.name}
                                             onChange={(e) => setCategoryForm({ ...categoryForm, name: e.target.value })}
-                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                                             placeholder="Enter category name"
                                             required
                                         />
@@ -1248,7 +1248,7 @@ export default function GalleryAdminPage() {
                                         <textarea
                                             value={categoryForm.description}
                                             onChange={(e) => setCategoryForm({ ...categoryForm, description: e.target.value })}
-                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-hidden"
                                             placeholder="Enter description"
                                             rows={3}
                                         />

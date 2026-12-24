@@ -632,7 +632,7 @@ const AdminContact = () => {
                                 return (
                                     <Button
                                         key={pageNum}
-                                        variant={currentPage === pageNum ? "default" : "outline"}
+                                        variant={currentPage === pageNum ? "default" : "outline-solid"}
                                         size="sm"
                                         onClick={() => setCurrentPage(pageNum)}
                                         className="w-8 h-8 p-0"

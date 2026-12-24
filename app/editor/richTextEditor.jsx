@@ -153,38 +153,14 @@ export default function RichTextEditor({
       return;
     }
 
-    e.preventDefault();
-
-    // New clean paragraph
-    const newParagraph = document.createElement("div");
-
-    newParagraph.appendChild(document.createElement("br"));
-
-    // Find top-level block inside editor
-    let block = current;
-
-    while (block?.parentElement && block.parentElement !== editor) {
-      block = block.parentElement;
-    }
-
-    if (block && block !== editor) {
-      block.insertAdjacentElement("afterend", newParagraph);
-    } else {
-      editor.appendChild(newParagraph);
-    }
-
-    // Put cursor in new paragraph
-    const newRange = document.createRange();
-
-    newRange.setStart(newParagraph, 0);
-
-    newRange.collapse(true);
-
-    selection.removeAllRanges();
-    selection.addRange(newRange);
-
-    emitChange();
+    // Let the browser handle Enter natively so it creates a new
+    // paragraph/block and places the caret correctly.
+    // emitChange runs after the DOM has updated.
+    requestAnimationFrame(() => {
+      emitChange();
+    });
   };
+
   const handleEditorContainerClick = (e) => {
     // Don't interfere with toolbar/footer
     if (e.target.closest("[data-editor-toolbar]")) return;
@@ -410,7 +386,7 @@ export default function RichTextEditor({
 
       {/* Document area */}
       <div
-        className="relative min-h-100 cursor-text bg-white"
+        className="relative min-h-[400px] cursor-text bg-white"
         onClick={handleEditorContainerClick}
       >
         <div
@@ -424,7 +400,7 @@ export default function RichTextEditor({
           onMouseUp={updateActiveFormats}
           onPaste={handlePaste}
           onClick={handleEditorClick}
-          className="rich-editor min-h-100 w-full cursor-text px-8 py-7 text-[15px] leading-7 text-gray-800 outline-none"
+          className="rich-editor min-h-[400px] w-full cursor-text  px-8 py-7 text-[15px] leading-7 text-gray-800 outline-none"
         />
       </div>
 
