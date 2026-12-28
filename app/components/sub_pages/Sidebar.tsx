@@ -85,9 +85,15 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       ],
     },
     {
-      name: "Publications Enquiry",
-      href: "/cms/publications",
+      name: "Download Enquiry",
+      href: "/cms/download-enquiry",
       icon: Mail,
+      module: "download-enquiry",
+    },
+    {
+      name: "Publications",
+      href: "/cms/publications",
+      icon: File,
       module: "publications",
     },
     {

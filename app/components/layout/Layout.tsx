@@ -1,6 +1,6 @@
 import { Header } from "./Header";
 import  Footer  from "./Footer";
-import React from "react";
+import React, {Suspense} from "react";
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -11,7 +11,9 @@ export function Layout({ children }: LayoutProps) {
         <div className="min-h-screen flex flex-col bg-background">
             <Header />
             <main className="flex-1">{children}</main>
-            <Footer />
+            <Suspense fallback={<div />}>
+                <Footer />
+            </Suspense>
         </div>
     );
 }

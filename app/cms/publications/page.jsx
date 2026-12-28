@@ -3,662 +3,577 @@
 
 import { useState, useEffect, useCallback } from "react";
 import {
-  Loader2,
-  Search,
-  FileText,
-  Mail,
-  Phone,
-  Building2,
-  User,
-  Briefcase,
-  Calendar,
-  Download,
-  X,
-  RefreshCw,
-  BookOpen,
-  Trash2,
+    Plus,
+    Pencil,
+    Trash2,
+    X,
+    Loader2,
+    FileText,
+    Eye,
+    EyeOff,
+    Image as ImageIcon,
+    Link2,
 } from "lucide-react";
 import { useApiMutation } from "@/app/hooks/useApiMutation";
+import api from "@/app/service/api";
+import { getCsrfToken } from "@/app/utils/getCsrfToken";
 import Layout from "@/app/components/sub_pages/Layout";
-import * as XLSX from "xlsx";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
-const LIST_URL = `${API_BASE}/project-inquiries/get`;
-const DETAIL_URL = (id) => `${API_BASE}/project-inquiries/get/${id}`;
-const DELETE_URL = (id) => `${API_BASE}/project-inquiries/delete/${id}`;
+const API_BASE =
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+const LIST_URL = `${API_BASE}/publications/list`;
+const CREATE_URL = `${API_BASE}/publications/create`;
+const UPDATE_URL = (id) => `${API_BASE}/publications/update/${id}`;
+const DELETE_URL = (id) => `${API_BASE}/publications/delete/${id}`;
 
-const DOWNLOAD_TYPES = ["brochure-download", "publication-download"];
+const MAX_THUMB_BYTES = 200 * 1024; // 200 KB
+const ALLOWED_THUMB_TYPES = ["image/jpeg", "image/png"];
 
-export default function DownloadLeadsPage() {
-  const [leads, setLeads] = useState([]);
-  const [page, setPage] = useState(1);
-  const [search, setSearch] = useState("");
-  const [searchInput, setSearchInput] = useState("");
-  const [selectedId, setSelectedId] = useState(null);
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [deleteTarget, setDeleteTarget] = useState(null);
-  const [actionError, setActionError] = useState(null);
+const EMPTY_FORM = {
+    title: "",
+    subtitle: "",
+    description: "",
+    driveUrl: "",
+    featured: false,
+    published: true,
+};
 
-  const listMutation = useApiMutation({
-    url: LIST_URL,
-    method: "get",
-  });
+const slugify = (text) =>
+    String(text || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 100);
 
-  const detailMutation = useApiMutation({
-    url: DETAIL_URL,
-    method: "get",
-  });
+export default function AdminPublicationsPage() {
+    const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [editing, setEditing] = useState(null);
+    const [error, setError] = useState(null);
+    const [thumbFile, setThumbFile] = useState(null);
 
-  const deleteMutation = useApiMutation({
-    url: DELETE_URL,
-    method: "delete",
-    onSuccessExtra: () => {
-      setDeleteTarget(null);
-      setActionError(null);
-      // if the deleted lead's detail modal was open, close it
-      if (selectedId !== null) setSelectedId(null);
-      fetchAll(page, search);
-    },
-    onErrorExtra: (err) => {
-      setActionError(
-        err?.response?.data?.message || err?.message || "Failed to delete lead",
-      );
-    },
-  });
+    const listMutation = useApiMutation({ url: LIST_URL, method: "get" });
 
-  const fetchAll = useCallback(
-    async (pageNum, searchTerm) => {
-      setLoading(true);
-      setError(null);
-      try {
-        const results = await Promise.all(
-          DOWNLOAD_TYPES.map((type) => {
-            const params = {
-              page: pageNum,
-              limit: 50,
-              projectType: type,
-            };
-            if (searchTerm.trim()) params.search = searchTerm.trim();
-            return listMutation.mutateAsync(params);
-          }),
-        );
+    const deleteMutation = useApiMutation({
+        url: DELETE_URL,
+        method: "delete",
+        onSuccessExtra: () => load(),
+        onErrorExtra: () => setError("Failed to delete"),
+    });
 
-        const merged = [];
-        results.forEach((r) => {
-          if (r?.success && Array.isArray(r.data)) {
-            merged.push(...r.data);
-          }
+    const load = useCallback(async () => {
+        setLoading(true);
+        try {
+            const res = await listMutation.mutateAsync({});
+            if (res?.success) setItems(res.data || []);
+        } catch (err) {
+            console.error(err);
+            setError("Failed to load publications");
+        } finally {
+            setLoading(false);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    useEffect(() => {
+        load();
+    }, [load]);
+
+    const openNew = () => {
+        setError(null);
+        setThumbFile(null);
+        setEditing({ ...EMPTY_FORM });
+    };
+
+    const openEdit = (pub) => {
+        setError(null);
+        setThumbFile(null);
+        setEditing({
+            id: pub.id,
+            title: pub.title || "",
+            subtitle: pub.subtitle || "",
+            description: pub.description || "",
+            driveUrl: pub.driveFileId || "",
+            featured: !!pub.featured,
+            published: pub.published !== false,
+            _thumbnailUrl: pub.thumbnailUrl,
         });
+    };
 
-        merged.sort(
-          (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-        );
-        setLeads(merged);
-      } catch (err) {
-        setError(
-          err?.response?.data?.message ||
-            err?.message ||
-            "Failed to load leads",
-        );
-      } finally {
-        setLoading(false);
-      }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [],
-  );
+    const closeModal = () => {
+        setEditing(null);
+        setError(null);
+        setThumbFile(null);
+    };
 
-  useEffect(() => {
-    fetchAll(page, search);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [page, search]);
-  const handleExportExcel = () => {
-    if (!leads.length) {
-      setError("No data available to export.");
-      return;
-    }
+    const handleChange = (field, value) => {
+        setEditing((prev) => (prev ? { ...prev, [field]: value } : prev));
+    };
 
-    try {
-      const exportData = leads.map((lead) => ({
-        ID: lead.id || "",
-        Name: lead.name || "",
-        Email: lead.email || "",
-        Phone: lead.phone || "",
-        Company: lead.company || "",
-        Designation: lead.customData?.designation || "",
-        "Download Type":
-          lead.projectType === "brochure-download" ? "Brochure" : "Publication",
-        "Publication Title":
-          lead.customData?.publicationTitle ||
-          (lead.projectType === "brochure-download"
-            ? "Corporate Brochure"
-            : ""),
-        "Created Date": lead.createdAt
-          ? new Date(lead.createdAt).toLocaleString("en-IN")
-          : "",
-      }));
+    const handleThumbChange = (file) => {
+        if (!file) {
+            setThumbFile(null);
+            return;
+        }
+        if (!ALLOWED_THUMB_TYPES.includes(file.type)) {
+            setError("Thumbnail must be a JPG or PNG image.");
+            return;
+        }
+        if (file.size > MAX_THUMB_BYTES) {
+            setError(
+                `Thumbnail is too large (${(file.size / 1024).toFixed(0)} KB). Max 200 KB.`,
+            );
+            return;
+        }
+        setError(null);
+        setThumbFile(file);
+    };
 
-      const worksheet = XLSX.utils.json_to_sheet(exportData);
+    const handleDelete = (id) => {
+        if (!confirm("Delete this publication?")) return;
+        deleteMutation.mutate({ id });
+    };
 
-      // Set Excel column widths
-      worksheet["!cols"] = [
-        { wch: 25 },
-        { wch: 25 },
-        { wch: 32 },
-        { wch: 18 },
-        { wch: 30 },
-        { wch: 22 },
-        { wch: 18 },
-        { wch: 35 },
-        { wch: 22 },
-      ];
-
-      const workbook = XLSX.utils.book_new();
-
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Download Requests");
-
-      const today = new Date().toISOString().split("T")[0];
-
-      XLSX.writeFile(workbook, `publications-download-leads-${today}.xlsx`);
-    } catch (err) {
-      console.error("Excel export error:", err);
-      setError("Failed to export Excel file.");
-    }
-  };
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-    setPage(1);
-    setSearch(searchInput.trim());
-  };
-
-  const openDetail = (id) => {
-    setSelectedId(id);
-    detailMutation.mutate({ id });
-  };
-
-  const closeDetail = () => {
-    setSelectedId(null);
-  };
-
-  const askDelete = (lead) => {
-    setActionError(null);
-    setDeleteTarget(lead);
-  };
-
-  const closeDeleteDialog = () => {
-    if (deleteMutation.isPending) return;
-    setDeleteTarget(null);
-    setActionError(null);
-  };
-
-  const confirmDelete = () => {
-    if (!deleteTarget) return;
-    deleteMutation.mutate({ id: deleteTarget.id });
-  };
-
-  const selectedLead =
-    selectedId !== null && detailMutation.data?.success
-      ? detailMutation.data.data
-      : null;
-
-  return (
-    <Layout>
-      <div className="min-h-screen bg-background">
-        <div className="container-wide py-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <h1 className="text-3xl font-semibold text-primary">
-                Download Requests
-              </h1>
-              <p className="text-muted-foreground mt-1">
-                Downloads of the corporate brochure and publications
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={handleExportExcel}
-                disabled={loading || leads.length === 0}
-                className="btn-primary inline-flex items-center gap-2 disabled:opacity-50"
-              >
-                <Download size={16} />
-                Export Excel
-              </button>
-
-              <button
-                type="button"
-                onClick={() => fetchAll(page, search)}
-                className="btn-outline-primary inline-flex items-center gap-2"
-                disabled={loading}
-              >
-                <RefreshCw
-                  size={16}
-                  className={loading ? "animate-spin" : ""}
-                />
-                Refresh
-              </button>
-            </div>
-          </div>
-
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex flex-col sm:flex-row gap-3 mb-6"
-          >
-            <div className="relative flex-1">
-              <Search
-                size={16}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-              />
-              <input
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search by name, email, company, phone…"
-                className="input-primary w-full pl-9 text-sm"
-              />
-            </div>
-            <button type="submit" className="btn-primary text-sm px-5">
-              Search
-            </button>
-            {search && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchInput("");
-                  setSearch("");
-                  setPage(1);
-                }}
-                className="btn-outline-primary text-sm px-5"
-              >
-                Clear
-              </button>
-            )}
-          </form>
-
-          {error && (
-            <p className="mb-4 text-sm text-destructive bg-destructive/10 rounded-lg px-3 py-2">
-              {error}
-            </p>
-          )}
-
-          {loading ? (
-            <div className="card flex items-center justify-center py-16">
-              <Loader2 className="animate-spin text-primary" size={28} />
-            </div>
-          ) : leads.length === 0 ? (
-            <div className="card text-center py-16">
-              <FileText
-                size={48}
-                className="mx-auto text-muted-foreground/40 mb-3"
-              />
-              <h3 className="text-lg font-semibold text-primary mb-1">
-                No leads yet
-              </h3>
-              <p className="text-muted-foreground">
-                Brochure and publication downloads will appear here.
-              </p>
-            </div>
-          ) : (
-            <div className="card p-0 overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="bg-primary-light/60 text-left">
-                    <tr>
-                      <th className="px-4 py-3 font-medium text-primary">
-                        Name
-                      </th>
-                      <th className="px-4 py-3 font-medium text-primary">
-                        Company
-                      </th>
-                      <th className="px-4 py-3 font-medium text-primary">
-                        Type
-                      </th>
-                      <th className="px-4 py-3 font-medium text-primary">
-                        Item
-                      </th>
-                      <th className="px-4 py-3 font-medium text-primary">
-                        Email
-                      </th>
-                      <th className="px-4 py-3 font-medium text-primary">
-                        Date
-                      </th>
-                      <th className="px-4 py-3 font-medium text-primary text-right">
-                        Actions
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {leads.map((lead) => {
-                      const isBrochure =
-                        lead.projectType === "brochure-download";
-                      return (
-                        <tr key={lead.id} className="border-t border-border">
-                          <td className="px-4 py-3">
-                            <p className="font-medium text-primary">
-                              {lead.name}
+    return (
+        <Layout>
+            <div className="min-h-screen bg-background">
+                <div className="container-wide py-10">
+                    <div className="flex items-center justify-between mb-8">
+                        <div>
+                            <h1 className="text-3xl font-semibold text-primary">
+                                Publications
+                            </h1>
+                            <p className="text-muted-foreground mt-1">
+                                Upload the Google Drive link and a thumbnail image.
                             </p>
-                            {lead.customData?.designation && (
-                              <p className="text-xs text-muted-foreground">
-                                {lead.customData.designation}
-                              </p>
-                            )}
-                          </td>
-                          <td className="px-4 py-3 text-secondary">
-                            {lead.company || "—"}
-                          </td>
-                          <td className="px-4 py-3">
-                            <span
-                              className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${
-                                isBrochure
-                                  ? "bg-accent-light text-accent-foreground"
-                                  : "bg-primary-light text-primary"
-                              }`}
-                            >
-                              {isBrochure ? (
-                                <>
-                                  <BookOpen size={11} /> Brochure
-                                </>
-                              ) : (
-                                <>
-                                  <FileText size={11} /> Publication
-                                </>
-                              )}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3 text-secondary">
-                            <p className="line-clamp-1">
-                              {lead.customData?.publicationTitle ||
-                                (isBrochure ? "Corporate Brochure" : "—")}
-                            </p>
-                          </td>
-                          <td className="px-4 py-3 text-secondary">
-                            <a
-                              href={`mailto:${lead.email}`}
-                              className="hover:text-accent transition-colors"
-                            >
-                              {lead.email}
-                            </a>
-                          </td>
-                          <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">
-                            {formatDate(lead.createdAt)}
-                          </td>
-                          <td className="px-4 py-3 text-right">
-                            <div className="inline-flex items-center gap-3">
-                              <button
-                                type="button"
-                                onClick={() => openDetail(lead.id)}
-                                className="text-accent text-sm font-medium hover:underline"
-                              >
-                                View
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => askDelete(lead)}
-                                className="text-secondary hover:text-destructive transition-colors"
-                                aria-label="Delete lead"
-                                title="Delete lead"
-                              >
-                                <Trash2 size={16} />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-        </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={openNew}
+                            className="btn-primary inline-flex items-center gap-2"
+                        >
+                            <Plus size={16} />
+                            New publication
+                        </button>
+                    </div>
 
-        {/* Detail modal */}
-        {selectedId !== null && (
-          <div
+                    {error && !editing && (
+                        <p className="mb-4 text-sm text-destructive bg-destructive/10 rounded-lg px-3 py-2">
+                            {error}
+                        </p>
+                    )}
+
+                    {loading ? (
+                        <div className="card flex items-center justify-center py-16">
+                            <Loader2 className="animate-spin text-primary" size={28} />
+                        </div>
+                    ) : items.length === 0 ? (
+                        <div className="card text-center py-16">
+                            <FileText
+                                size={48}
+                                className="mx-auto text-muted-foreground/40 mb-3"
+                            />
+                            <h3 className="text-lg font-semibold text-primary mb-1">
+                                No publications
+                            </h3>
+                            <p className="text-muted-foreground mb-5">
+                                Add your first publication.
+                            </p>
+                            <button
+                                type="button"
+                                onClick={openNew}
+                                className="btn-primary inline-flex items-center gap-2"
+                            >
+                                <Plus size={16} />
+                                New publication
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="card p-0 overflow-hidden">
+                            <table className="w-full text-sm">
+                                <thead className="bg-primary-light/60 text-left">
+                                <tr>
+                                    <th className="px-4 py-3 font-medium text-primary">
+                                        Thumbnail
+                                    </th>
+                                    <th className="px-4 py-3 font-medium text-primary">
+                                        Title
+                                    </th>
+                                    <th className="px-4 py-3 font-medium text-primary">
+                                        Status
+                                    </th>
+                                    <th className="px-4 py-3 font-medium text-primary text-right">
+                                        Actions
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {items.map((pub) => (
+                                    <tr key={pub.id} className="border-t border-border">
+                                        <td className="px-4 py-3">
+                                            {pub.thumbnailUrl ? (
+                                                <img
+                                                    src={`${API_BASE.replace(/\/api$/, "")}${pub.thumbnailUrl}`}
+                                                    alt=""
+                                                    className="w-16 h-12 object-cover rounded border border-border"
+                                                />
+                                            ) : (
+                                                <div className="w-16 h-12 flex items-center justify-center bg-muted rounded border border-border text-muted-foreground">
+                                                    <ImageIcon size={16} />
+                                                </div>
+                                            )}
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <p className="font-medium text-primary">
+                                                {pub.title}
+                                            </p>
+                                            <p className="text-xs text-muted-foreground">
+                                                {pub.subtitle}
+                                            </p>
+                                        </td>
+                                        <td className="px-4 py-3">
+                        <span
+                            className={`inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full ${
+                                pub.published
+                                    ? "bg-accent-light text-accent-foreground"
+                                    : "bg-muted text-muted-foreground"
+                            }`}
+                        >
+                          {pub.published ? (
+                              <>
+                                  <Eye size={12} /> Published
+                              </>
+                          ) : (
+                              <>
+                                  <EyeOff size={12} /> Draft
+                              </>
+                          )}
+                        </span>
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <div className="flex items-center justify-end gap-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => openEdit(pub)}
+                                                    className="p-2 rounded-lg text-secondary hover:text-primary hover:bg-primary-light transition-colors"
+                                                    aria-label="Edit"
+                                                >
+                                                    <Pencil size={16} />
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleDelete(pub.id)}
+                                                    disabled={deleteMutation.isPending}
+                                                    className="p-2 rounded-lg text-secondary hover:text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
+                                                    aria-label="Delete"
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </div>
+
+                {editing && (
+                    <PublicationEditorModal
+                        key={editing.id ?? "new"}
+                        editing={editing}
+                        thumbFile={thumbFile}
+                        setThumbFile={setThumbFile}
+                        handleThumbChange={handleThumbChange}
+                        error={error}
+                        setError={setError}
+                        onChange={handleChange}
+                        onClose={closeModal}
+                        onSaved={() => {
+                            load();
+                            setEditing(null);
+                            setError(null);
+                            setThumbFile(null);
+                        }}
+                    />
+                )}
+            </div>
+        </Layout>
+    );
+}
+
+function PublicationEditorModal({
+                                    editing,
+                                    thumbFile,
+                                    setThumbFile,
+                                    handleThumbChange,
+                                    error,
+                                    setError,
+                                    onChange,
+                                    onClose,
+                                    onSaved,
+                                }) {
+    const isEdit = !!editing.id;
+    const [uploading, setUploading] = useState(false);
+
+    const createMutation = useApiMutation({
+        url: CREATE_URL,
+        method: "post",
+        onSuccessExtra: () => onSaved(),
+        onErrorExtra: (err) =>
+            setError(err?.response?.data?.message || "Failed to create"),
+    });
+
+    const updateMutation = useApiMutation({
+        url: UPDATE_URL(editing.id ?? 0),
+        method: "put",
+        onSuccessExtra: () => onSaved(),
+        onErrorExtra: (err) =>
+            setError(err?.response?.data?.message || "Failed to update"),
+    });
+
+    const saving =
+        createMutation.isPending || updateMutation.isPending || uploading;
+
+    const baseFields = () => ({
+        title: editing.title.trim(),
+        subtitle: editing.subtitle.trim(),
+        description: editing.description.trim(),
+        driveUrl: editing.driveUrl.trim(),
+        featured: String(!!editing.featured),
+        published: String(!!editing.published),
+    });
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!editing.title.trim()) return setError("Title is required");
+        if (!editing.driveUrl.trim())
+            return setError("Google Drive link or file ID is required");
+
+        setError(null);
+        const fields = baseFields();
+
+        if (isEdit) {
+            if (thumbFile) {
+                // Edit WITH a new thumbnail → FormData via api.put + CSRF header
+                setUploading(true);
+                try {
+                    const csrfToken = await getCsrfToken();
+                    const fd = new FormData();
+                    Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+                    fd.append("thumbnail", thumbFile);
+
+                    await api.put(UPDATE_URL(editing.id), fd, {
+                        headers: {
+                            "x-csrf-token": csrfToken,
+                            // Do NOT set Content-Type — let axios set multipart boundary
+                        },
+                    });
+                    onSaved();
+                } catch (err) {
+                    setError(
+                        err?.response?.data?.message ||
+                        err?.message ||
+                        "Failed to update",
+                    );
+                } finally {
+                    setUploading(false);
+                }
+            } else {
+                // Edit WITHOUT a new thumbnail → JSON PUT via useApiMutation
+                updateMutation.mutate(fields);
+            }
+        } else {
+            // Create → FormData via useApiMutation (POST branch handles FormData)
+            const fd = new FormData();
+            fd.append("slug", slugify(editing.title));
+            Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
+            if (thumbFile) fd.append("thumbnail", thumbFile);
+            createMutation.mutate(fd);
+        }
+    };
+
+    return (
+        <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="lead-detail-title"
-          >
+        >
             <button
-              type="button"
-              onClick={closeDetail}
-              className="absolute inset-0 bg-primary/70 backdrop-blur-sm cursor-default"
-              aria-label="Close"
-              tabIndex={-1}
+                type="button"
+                onClick={onClose}
+                className="absolute inset-0 bg-primary/70 backdrop-blur-sm cursor-default"
+                aria-label="Close"
+                tabIndex={-1}
             />
-            <div className="relative z-10 w-full max-w-lg bg-card rounded-2xl shadow-medium border border-border max-h-[90vh] flex flex-col overflow-hidden">
-              <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-border">
-                <h2
-                  id="lead-detail-title"
-                  className="text-lg font-semibold text-primary"
-                >
-                  Lead details
-                </h2>
-                <button
-                  type="button"
-                  onClick={closeDetail}
-                  className="p-2 rounded-lg text-secondary hover:text-primary hover:bg-primary-light transition-colors"
-                  aria-label="Close"
-                >
-                  <X size={20} />
-                </button>
-              </div>
-
-              <div className="px-6 py-5 overflow-y-auto">
-                {detailMutation.isPending ? (
-                  <div className="flex items-center justify-center py-12">
-                    <Loader2 className="animate-spin text-primary" size={24} />
-                  </div>
-                ) : detailMutation.isError ? (
-                  <p className="text-sm text-destructive bg-destructive/10 rounded-lg px-3 py-2">
-                    Failed to load details. Please try again.
-                  </p>
-                ) : selectedLead ? (
-                  <div className="space-y-4">
-                    <DetailRow
-                      icon={<User size={16} />}
-                      label="Name"
-                      value={selectedLead.name}
-                    />
-                    <DetailRow
-                      icon={<Mail size={16} />}
-                      label="Email"
-                      value={selectedLead.email}
-                      href={`mailto:${selectedLead.email}`}
-                    />
-                    <DetailRow
-                      icon={<Building2 size={16} />}
-                      label="Company"
-                      value={selectedLead.company || "—"}
-                    />
-                    <DetailRow
-                      icon={<Briefcase size={16} />}
-                      label="Designation"
-                      value={selectedLead.customData?.designation || "—"}
-                    />
-                    <DetailRow
-                      icon={<Phone size={16} />}
-                      label="Contact Number"
-                      value={selectedLead.phone || "—"}
-                      href={
-                        selectedLead.phone
-                          ? `tel:${selectedLead.phone}`
-                          : undefined
-                      }
-                    />
-                    <DetailRow
-                      icon={
-                        selectedLead.projectType === "brochure-download" ? (
-                          <BookOpen size={16} />
-                        ) : (
-                          <FileText size={16} />
-                        )
-                      }
-                      label="Downloaded item"
-                      value={
-                        selectedLead.customData?.publicationTitle ||
-                        (selectedLead.projectType === "brochure-download"
-                          ? "Corporate Brochure"
-                          : "—")
-                      }
-                    />
-                    <DetailRow
-                      icon={<Calendar size={16} />}
-                      label="Downloaded on"
-                      value={formatDateTime(selectedLead.createdAt)}
-                    />
-                    <div className="pt-3 border-t border-border">
-                      <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
-                        Type
-                      </p>
-                      <p className="text-sm text-primary">
-                        {selectedLead.projectType}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 flex justify-end">
-                      <button
+            <div className="relative z-10 w-full max-w-2xl bg-card rounded-2xl shadow-medium border border-border max-h-[90vh] flex flex-col overflow-hidden">
+                <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+                    <h2 className="text-lg font-semibold text-primary">
+                        {isEdit ? "Edit publication" : "New publication"}
+                    </h2>
+                    <button
                         type="button"
-                        onClick={() => {
-                          const lead = selectedLead;
-                          closeDetail();
-                          askDelete(lead);
-                        }}
-                        className="inline-flex items-center gap-2 text-sm text-destructive hover:underline"
-                      >
-                        <Trash2 size={15} />
-                        Delete lead
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Delete confirmation dialog */}
-        {deleteTarget && (
-          <div
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-dialog-title"
-          >
-            <button
-              type="button"
-              onClick={closeDeleteDialog}
-              className="absolute inset-0 bg-primary/70 backdrop-blur-sm cursor-default"
-              aria-label="Close"
-              tabIndex={-1}
-            />
-            <div className="relative z-10 w-full max-w-md bg-card rounded-2xl shadow-medium border border-border overflow-hidden">
-              <div className="px-6 py-5">
-                <h2
-                  id="delete-dialog-title"
-                  className="text-lg font-semibold text-primary mb-2"
-                >
-                  Delete this lead?
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  This will permanently remove the download request from{" "}
-                  <span className="font-medium text-primary">
-                    {deleteTarget.name}
-                  </span>
-                  {deleteTarget.email ? ` (${deleteTarget.email})` : ""}. This
-                  action cannot be undone.
-                </p>
-
-                {actionError && (
-                  <p className="mt-4 text-sm text-destructive bg-destructive/10 rounded-lg px-3 py-2">
-                    {actionError}
-                  </p>
-                )}
-
-                <div className="flex gap-3 mt-6">
-                  <button
-                    type="button"
-                    onClick={closeDeleteDialog}
-                    disabled={deleteMutation.isPending}
-                    className="btn-outline-primary flex-1 inline-flex items-center justify-center gap-2 text-sm disabled:opacity-40"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    onClick={confirmDelete}
-                    disabled={deleteMutation.isPending}
-                    className="flex-1 inline-flex items-center justify-center gap-2 text-sm px-4 py-3 rounded-lg bg-destructive text-destructive-foreground font-medium hover:opacity-90 transition-all duration-200 shadow-soft disabled:opacity-60"
-                  >
-                    {deleteMutation.isPending ? (
-                      <>
-                        <Loader2 size={16} className="animate-spin" />
-                        Deleting…
-                      </>
-                    ) : (
-                      <>
-                        <Trash2 size={16} />
-                        Delete
-                      </>
-                    )}
-                  </button>
+                        onClick={onClose}
+                        disabled={saving}
+                        className="p-2 rounded-lg text-secondary hover:text-primary hover:bg-primary-light transition-colors disabled:opacity-40"
+                        aria-label="Close"
+                    >
+                        <X size={20} />
+                    </button>
                 </div>
-              </div>
+
+                <form
+                    onSubmit={handleSubmit}
+                    className="px-6 py-5 overflow-y-auto space-y-4"
+                >
+                    <AdminField
+                        label="Title *"
+                        value={editing.title}
+                        onChange={(v) => onChange("title", v)}
+                    />
+                    <AdminField
+                        label="Subtitle"
+                        value={editing.subtitle}
+                        onChange={(v) => onChange("subtitle", v)}
+                    />
+                    <div>
+                        <label className="block text-sm font-medium text-primary mb-1.5">
+                            Description
+                        </label>
+                        <textarea
+                            value={editing.description}
+                            onChange={(e) => onChange("description", e.target.value)}
+                            rows={3}
+                            className="input-primary w-full text-sm"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-primary mb-1.5">
+                            Google Drive link or File ID *
+                        </label>
+                        <div className="relative">
+                            <Link2
+                                size={15}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                            />
+                            <input
+                                value={editing.driveUrl}
+                                onChange={(e) => onChange("driveUrl", e.target.value)}
+                                placeholder="https://drive.google.com/file/d/…/view or just the file ID"
+                                className="input-primary w-full text-sm pl-9"
+                            />
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Paste the share link or just the file ID. The backend extracts
+                            the ID and builds the download + share URLs.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-primary mb-1.5">
+                            Thumbnail image (first page)
+                        </label>
+                        <div className="flex items-center gap-4">
+                            {editing._thumbnailUrl && !thumbFile && (
+                                <img
+                                    src={`${API_BASE.replace(/\/api$/, "")}${editing._thumbnailUrl}`}
+                                    alt="Current thumbnail"
+                                    className="w-20 h-16 object-cover rounded border border-border"
+                                />
+                            )}
+                            <label className="btn-outline-primary inline-flex items-center gap-2 text-sm cursor-pointer">
+                                <ImageIcon size={16} />
+                                Choose image
+                                <input
+                                    type="file"
+                                    accept="image/jpeg,image/png"
+                                    onChange={(e) =>
+                                        handleThumbChange(e.target.files?.[0] || null)
+                                    }
+                                    className="hidden"
+                                />
+                            </label>
+                            {thumbFile && (
+                                <span className="text-xs text-muted-foreground truncate max-w-[180px]">
+                  {thumbFile.name} ({(thumbFile.size / 1024).toFixed(0)} KB)
+                </span>
+                            )}
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            JPG or PNG only, max 200 KB. Shown as the card preview.
+                        </p>
+                    </div>
+
+                    <div className="flex items-center gap-6">
+                        <label className="inline-flex items-center gap-2 text-sm text-primary">
+                            <input
+                                type="checkbox"
+                                checked={!!editing.featured}
+                                onChange={(e) => onChange("featured", e.target.checked)}
+                            />
+                            Featured
+                        </label>
+                        <label className="inline-flex items-center gap-2 text-sm text-primary">
+                            <input
+                                type="checkbox"
+                                checked={!!editing.published}
+                                onChange={(e) => onChange("published", e.target.checked)}
+                            />
+                            Published
+                        </label>
+                    </div>
+
+                    {error && (
+                        <p className="text-sm text-destructive bg-destructive/10 rounded-lg px-3 py-2">
+                            {error}
+                        </p>
+                    )}
+
+                    <div className="flex gap-3 pt-2">
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            disabled={saving}
+                            className="btn-outline-primary flex-1 inline-flex items-center justify-center gap-2 text-sm disabled:opacity-40"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            disabled={saving}
+                            className="btn-primary flex-1 inline-flex items-center justify-center gap-2 text-sm disabled:opacity-60"
+                        >
+                            {saving ? (
+                                <>
+                                    <Loader2 size={16} className="animate-spin" />
+                                    Saving…
+                                </>
+                            ) : (
+                                "Save"
+                            )}
+                        </button>
+                    </div>
+                </form>
             </div>
-          </div>
-        )}
-      </div>
-    </Layout>
-  );
+        </div>
+    );
 }
 
-function DetailRow({ icon, label, value, href }) {
-  return (
-    <div className="flex items-start gap-3">
-      <span className="text-muted-foreground mt-0.5">{icon}</span>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          {label}
-        </p>
-        {href ? (
-          <a
-            href={href}
-            className="text-sm text-primary hover:text-accent transition-colors break-words"
-          >
-            {value}
-          </a>
-        ) : (
-          <p className="text-sm text-primary break-words">{value}</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function formatDate(iso) {
-  try {
-    return new Date(iso).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return "—";
-  }
-}
-
-function formatDateTime(iso) {
-  try {
-    return new Date(iso).toLocaleString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return "—";
-  }
+function AdminField({ label, value, onChange, placeholder }) {
+    return (
+        <div>
+            <label className="block text-sm font-medium text-primary mb-1.5">
+                {label}
+            </label>
+            <input
+                value={value}
+                onChange={(e) => onChange(e.target.value)}
+                placeholder={placeholder}
+                className="input-primary w-full text-sm"
+            />
+        </div>
+    );
 }
