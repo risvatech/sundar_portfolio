@@ -298,8 +298,10 @@ export default function PublicationsPage() {
                             <>
                                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
                                     {publications.map((pub) => (
-                                        <article
+                                        // In your PublicationsPage, replace the <article> block with this:
+                                        <Link
                                             key={pub.id}
+                                            href={`/insights/publications/${pub.slug || pub.id}`}
                                             className="card group flex flex-col overflow-hidden p-0 hover:-translate-y-1 hover:shadow-medium transition-all duration-300"
                                         >
                                             <div className="relative aspect-[4/3] w-full overflow-hidden bg-primary-light flex items-center justify-center">
@@ -309,25 +311,25 @@ export default function PublicationsPage() {
                                                         alt={`${pub.title} — first page preview`}
                                                         loading="lazy"
                                                         decoding="async"
-                                                        className="w-full h-full object-cover object-top"
+                                                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                                                     />
                                                 ) : (
                                                     <div className="flex flex-col items-center justify-center text-primary/40">
                                                         <FileText size={64} strokeWidth={1.2} />
                                                         <span className="mt-3 text-xs font-medium tracking-wide uppercase">
-                              {pub.category}
-                            </span>
+                    {pub.category}
+                </span>
                                                     </div>
                                                 )}
                                                 {pub.featured && (
                                                     <span className="absolute top-4 left-4 badge-accent text-xs z-10">
-                            Featured
-                          </span>
+                Featured
+            </span>
                                                 )}
                                             </div>
 
                                             <div className="flex flex-col flex-1 p-6">
-                                                <h2 className="text-xl font-semibold text-primary leading-tight mb-3">
+                                                <h2 className="text-xl font-semibold text-primary leading-tight mb-3 group-hover:text-accent transition-colors">
                                                     {pub.title}
                                                 </h2>
                                                 <p className="text-sm text-secondary font-medium mb-3">
@@ -337,16 +339,12 @@ export default function PublicationsPage() {
                                                     {pub.description}
                                                 </p>
 
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setDownloadTarget(pub)}
-                                                    className="btn-primary w-full inline-flex items-center justify-center gap-2 text-sm px-4 py-2.5"
-                                                >
-                                                    <Download size={16} />
-                                                    Download
-                                                </button>
+                                                <span className="text-primary text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+            Read more
+            <ArrowRight size={14} />
+        </span>
                                             </div>
-                                        </article>
+                                        </Link>
                                     ))}
                                 </div>
 

@@ -13,6 +13,8 @@ import {
     EyeOff,
     Image as ImageIcon,
     Link2,
+    Hash,
+    RefreshCw,
 } from "lucide-react";
 import { useApiMutation } from "@/app/hooks/useApiMutation";
 import api from "@/app/service/api";
@@ -36,6 +38,7 @@ const EMPTY_FORM = {
     driveUrl: "",
     featured: false,
     published: true,
+    slug: "",
 };
 
 const slugify = (text) =>
@@ -52,6 +55,7 @@ export default function AdminPublicationsPage() {
     const [editing, setEditing] = useState(null);
     const [error, setError] = useState(null);
     const [thumbFile, setThumbFile] = useState(null);
+    const [slugTouched, setSlugTouched] = useState(false);
 
     const listMutation = useApiMutation({ url: LIST_URL, method: "get" });
 
@@ -83,12 +87,14 @@ export default function AdminPublicationsPage() {
     const openNew = () => {
         setError(null);
         setThumbFile(null);
+        setSlugTouched(false);
         setEditing({ ...EMPTY_FORM });
     };
 
     const openEdit = (pub) => {
         setError(null);
         setThumbFile(null);
+        setSlugTouched(true); // existing slug is "manual"
         setEditing({
             id: pub.id,
             title: pub.title || "",
@@ -97,6 +103,7 @@ export default function AdminPublicationsPage() {
             driveUrl: pub.driveFileId || "",
             featured: !!pub.featured,
             published: pub.published !== false,
+            slug: pub.slug || slugify(pub.title || ""),
             _thumbnailUrl: pub.thumbnailUrl,
         });
     };
@@ -105,10 +112,33 @@ export default function AdminPublicationsPage() {
         setEditing(null);
         setError(null);
         setThumbFile(null);
+        setSlugTouched(false);
     };
 
     const handleChange = (field, value) => {
-        setEditing((prev) => (prev ? { ...prev, [field]: value } : prev));
+        setEditing((prev) => {
+            if (!prev) return prev;
+            const next = { ...prev, [field]: value };
+
+            // Auto-sync slug from title unless the user manually edited the slug
+            if (field === "title" && !slugTouched) {
+                next.slug = slugify(value);
+            }
+            return next;
+        });
+    };
+
+    const handleSlugChange = (value) => {
+        setSlugTouched(true);
+        setEditing((prev) => (prev ? { ...prev, slug: value } : prev));
+    };
+
+    const regenerateSlug = () => {
+        if (!editing) return;
+        setSlugTouched(false);
+        setEditing((prev) =>
+            prev ? { ...prev, slug: slugify(prev.title || "") } : prev,
+        );
     };
 
     const handleThumbChange = (file) => {
@@ -201,6 +231,9 @@ export default function AdminPublicationsPage() {
                                         Title
                                     </th>
                                     <th className="px-4 py-3 font-medium text-primary">
+                                        Slug
+                                    </th>
+                                    <th className="px-4 py-3 font-medium text-primary">
                                         Status
                                     </th>
                                     <th className="px-4 py-3 font-medium text-primary text-right">
@@ -231,6 +264,11 @@ export default function AdminPublicationsPage() {
                                             <p className="text-xs text-muted-foreground">
                                                 {pub.subtitle}
                                             </p>
+                                        </td>
+                                        <td className="px-4 py-3">
+                                            <code className="text-xs text-muted-foreground">
+                                                /{pub.slug || "—"}
+                                            </code>
                                         </td>
                                         <td className="px-4 py-3">
                         <span
@@ -287,6 +325,9 @@ export default function AdminPublicationsPage() {
                         thumbFile={thumbFile}
                         setThumbFile={setThumbFile}
                         handleThumbChange={handleThumbChange}
+                        handleSlugChange={handleSlugChange}
+                        regenerateSlug={regenerateSlug}
+                        slugTouched={slugTouched}
                         error={error}
                         setError={setError}
                         onChange={handleChange}
@@ -296,6 +337,7 @@ export default function AdminPublicationsPage() {
                             setEditing(null);
                             setError(null);
                             setThumbFile(null);
+                            setSlugTouched(false);
                         }}
                     />
                 )}
@@ -309,6 +351,9 @@ function PublicationEditorModal({
                                     thumbFile,
                                     setThumbFile,
                                     handleThumbChange,
+                                    handleSlugChange,
+                                    regenerateSlug,
+                                    slugTouched,
                                     error,
                                     setError,
                                     onChange,
@@ -344,6 +389,8 @@ function PublicationEditorModal({
         driveUrl: editing.driveUrl.trim(),
         featured: String(!!editing.featured),
         published: String(!!editing.published),
+        // Always send a slug — fall back to slugify(title) if empty
+        slug: (editing.slug || slugify(editing.title)).trim(),
     });
 
     const handleSubmit = async (e) => {
@@ -388,7 +435,6 @@ function PublicationEditorModal({
         } else {
             // Create → FormData via useApiMutation (POST branch handles FormData)
             const fd = new FormData();
-            fd.append("slug", slugify(editing.title));
             Object.entries(fields).forEach(([k, v]) => fd.append(k, v));
             if (thumbFile) fd.append("thumbnail", thumbFile);
             createMutation.mutate(fd);
@@ -433,6 +479,50 @@ function PublicationEditorModal({
                         value={editing.title}
                         onChange={(v) => onChange("title", v)}
                     />
+
+                    {/* Slug field — auto-generated from title, editable */}
+                    <div>
+                        <label className="block text-sm font-medium text-primary mb-1.5">
+                            Slug (URL)
+                        </label>
+                        <div className="flex items-center gap-2">
+                            <div className="relative flex-1">
+                                <Hash
+                                    size={15}
+                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                                />
+                                <input
+                                    value={editing.slug || ""}
+                                    onChange={(e) =>
+                                        handleSlugChange(slugify(e.target.value))
+                                    }
+                                    placeholder="auto-generated-from-title"
+                                    className="input-primary w-full text-sm pl-9"
+                                />
+                            </div>
+                            <button
+                                type="button"
+                                onClick={regenerateSlug}
+                                className="btn-outline-primary inline-flex items-center gap-1.5 text-xs px-3 py-2"
+                                title="Regenerate from title"
+                            >
+                                <RefreshCw size={14} />
+                                Auto
+                            </button>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1">
+                            Used in the URL:{" "}
+                            <code className="text-primary">
+                                /insights/publications/{editing.slug || "…"}
+                            </code>
+                            {!slugTouched && (
+                                <span className="ml-1 text-accent">
+                                    (auto-synced with title)
+                                </span>
+                            )}
+                        </p>
+                    </div>
+
                     <AdminField
                         label="Subtitle"
                         value={editing.subtitle}
